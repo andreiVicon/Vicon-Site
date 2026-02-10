@@ -1,53 +1,748 @@
-import { useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { BrowserRouter, Routes, Route, NavLink, Link, Outlet } from "react-router-dom";
+import { CheckCircle2 } from "lucide-react";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const heroImage =
+  "https://images.unsplash.com/photo-1769284010649-125923d0f051?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
+const aboutImage =
+  "https://images.unsplash.com/photo-1628146023674-ede6049609b1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHxjaXZpbCUyMGVuZ2luZWVyJTIwY29uc3RydWN0aW9uJTIwc2l0ZSUyMHNhZmV0eSUyMGhlbG1ldCUyMGJsdWVwcmludHN8ZW58MHx8fHwxNzcwNzQ5OTk3fDA&ixlib=rb-4.1.0&q=85";
+const technicalImage =
+  "https://images.unsplash.com/photo-1769284023982-5dafd6c98026?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
+const textureOverlay =
+  "https://images.unsplash.com/photo-1768269378478-49d80e2320b7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwzfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
+
+const slugify = (value) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+const navItems = [
+  { label: "Início", path: "/" },
+  { label: "Quem Somos", path: "/quem-somos" },
+  { label: "Importância do Projeto", path: "/importancia-do-projeto" },
+  { label: "Sistemas e Aplicações", path: "/sistemas-aplicacoes" },
+  { label: "Quem Confia", path: "/quem-confia" },
+  { label: "Contato", path: "/contato" },
+];
+
+const projectBullets = [
+  "A NBR 9575/2003 exige o projeto para garantir a durabilidade da edificação.",
+  "A maior parte das falhas patológicas (infiltrações e vazamentos) ocorre por falhas de projeto, não de execução.",
+  "Evita retrabalhos e racionaliza o uso de materiais.",
+  "Facilita a execução e a fiscalização dos serviços.",
+  "Melhora a interface da impermeabilização com outros sistemas construtivos.",
+  "Garante a escolha do sistema mais apropriado às especificidades de cada edificação.",
+];
+
+const systemsFlexible = {
+  Argamassas: ["Acústica", "Flexível", "Super Flexível", "Térmica"],
+  Mantas: [
+    "Aluminizada",
+    "Asfáltica AA",
+    "Simples",
+    "de Copolímero",
+    "Dupla Manta",
+  ],
+  Outros: [
+    "Membrana SDR",
+    "Poliuretano",
+    "Resina de Fibra",
+    "Duplo Aderido",
+    "Emulsão Asfáltica",
+    "Baucryl",
+  ],
+};
+
+const systemsRigid = ["Argamassa Polimérica", "Cristalização", "Cimento Especial"];
+
+const systemsApplications = {
+  Infraestrutura: [
+    "Bacia de Amortecimento",
+    "Muro de Contenção",
+    "Fundações",
+    "Canais de Irrigação",
+  ],
+  Predial: [
+    "Lajes de cobertura",
+    "Telhados",
+    "Floreiras e Jardins",
+    "Piscinas",
+    "Reservatórios (Poliuretano Potável)",
+  ],
+  Técnicos: [
+    "Juntas de Dilatação",
+    "Rampa Pinada",
+    "Reforço Emergente",
+    "Proteção Mecânica",
+    "Teste de Estanqueidade",
+  ],
+};
+
+const clients = [
+  "Canopus",
+  "ABF Developments",
+  "EMCCAMP Residencial",
+  "Morana",
+  "MRV Engenharia",
+  "Melnick",
+  "Direcional",
+  "Gafisa",
+  "Construtora Sousa Araujo",
+  "McDonald's",
+  "Multiplan",
+  "Colégio Farroupilha",
+  "Encorp",
+  "Weatherford",
+  "Tenda",
+  "Auxiliadora Predial",
+  "Econ",
+  "Renner",
+  "Multitek Engenharia",
+  "Roque Chies Empreendimentos",
+];
+
+const differentiators = [
+  "Realização e acompanhamento técnico de projetos.",
+  "Equipe treinada e qualificada.",
+  "Garantia integral de serviços e materiais.",
+  "Cumprimento rigoroso dos prazos de entrega.",
+  "Atendimento pleno às normas e legislações.",
+];
+
+const Layout = () => {
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900" data-testid="app-layout">
+      <header
+        className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur"
+        data-testid="site-header"
+      >
+        <div className="mx-auto max-w-7xl px-6 md:px-12">
+          <div className="flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between">
+            <NavLink
+              to="/"
+              className="font-display text-2xl uppercase tracking-widest text-slate-900"
+              data-testid="nav-brand"
+            >
+              VICON Engenharia
+            </NavLink>
+            <nav className="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-wider text-slate-600 md:gap-6">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  data-testid={`nav-link-${slugify(item.label)}`}
+                  className={({ isActive }) =>
+                    `transition-colors hover:text-slate-900 ${
+                      isActive ? "text-slate-900" : "text-slate-600"
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </header>
+      <main className="flex-1" data-testid="site-main">
+        <Outlet />
+      </main>
+      <footer className="bg-slate-900 text-white" data-testid="site-footer">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 md:px-12">
+          <div className="space-y-6" data-testid="footer-differentials">
+            <p
+              className="text-sm font-bold uppercase tracking-[0.3em] text-amber-400"
+              data-testid="footer-differentials-label"
+            >
+              Diferenciais Competitivos
+            </p>
+            <div className="space-y-3">
+              {differentiators.map((item) => (
+                <p
+                  key={item}
+                  className="text-sm text-slate-200"
+                  data-testid={`footer-differential-${slugify(item)}`}
+                >
+                  {item}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-6" data-testid="footer-contacts">
+            <p
+              className="text-sm font-bold uppercase tracking-[0.3em] text-amber-400"
+              data-testid="footer-contact-label"
+            >
+              Contatos
+            </p>
+            <div className="space-y-4 text-sm text-slate-200">
+              <div className="space-y-2" data-testid="footer-website-block">
+                <p className="font-semibold" data-testid="footer-website-title">
+                  Website
+                </p>
+                <a
+                  href="https://www.vicon.eng.br"
+                  className="text-amber-300 transition-colors hover:text-amber-200"
+                  data-testid="footer-website-link"
+                >
+                  www.vicon.eng.br
+                </a>
+              </div>
+              <div className="space-y-2" data-testid="footer-rs-block">
+                <p className="font-semibold" data-testid="footer-rs-title">
+                  Unidade Rio Grande do Sul
+                </p>
+                <p data-testid="footer-rs-address">
+                  Rua Ernesto Alves, 137 - Floresta, Porto Alegre/RS - CEP 90220-190.
+                </p>
+                <p data-testid="footer-rs-phone">
+                  Tel: (51) 3110.5688 / (51) 99762.1091
+                </p>
+              </div>
+              <div className="space-y-2" data-testid="footer-sp-block">
+                <p className="font-semibold" data-testid="footer-sp-title">
+                  Unidade São Paulo
+                </p>
+                <p data-testid="footer-sp-address">
+                  Av. Água Fria, 415 - Sala 168 - Santana, São Paulo/SP.
+                </p>
+                <p data-testid="footer-sp-phone">Tel: (11) 4119.4898</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
 
 const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div data-testid="home-page">
+      <section
+        className="relative overflow-hidden bg-[#F8FAFC]"
+        data-testid="home-hero-section"
+      >
+        <div className="absolute inset-0" data-testid="hero-texture-layer">
+          <img
+            src={textureOverlay}
+            alt="Textura de concreto"
+            className="h-full w-full object-cover opacity-10"
+            data-testid="hero-texture-image"
+          />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:px-12 lg:grid-cols-2">
+          <div className="space-y-8" data-testid="hero-content">
+            <p
+              className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+              data-testid="hero-kicker"
+            >
+              VICON Engenharia de Impermeabilização
+            </p>
+            <h1
+              className="font-display text-5xl font-bold uppercase leading-[0.95] text-slate-900 md:text-6xl"
+              data-testid="hero-headline"
+            >
+              Soluções em Impermeabilização de Estruturas de Concreto Armado.
+            </h1>
+            <div className="flex flex-wrap gap-3" data-testid="hero-badges">
+              <span
+                className="rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-600"
+                data-testid="hero-badge-ibi"
+              >
+                Empresa Certificada pelo Instituto Brasileiro de Impermeabilização
+              </span>
+              <span
+                className="rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-600"
+                data-testid="hero-badge-crea"
+              >
+                Registros no CREA-RS e CREA-SP
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-4" data-testid="hero-actions">
+              <Link
+                to="/sistemas-aplicacoes"
+                className="rounded-sm bg-slate-900 px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-white transition-colors hover:bg-slate-800"
+                data-testid="hero-action-sistemas"
+              >
+                Sistemas e Aplicações
+              </Link>
+              <Link
+                to="/quem-somos"
+                className="rounded-sm border-2 border-slate-900 px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-slate-900 transition-colors hover:bg-slate-50"
+                data-testid="hero-action-quem-somos"
+              >
+                Quem Somos
+              </Link>
+            </div>
+          </div>
+          <div className="relative" data-testid="hero-image-wrapper">
+            <img
+              src={heroImage}
+              alt="Estrutura de concreto armado em obra"
+              className="h-full w-full rounded-sm border border-slate-200 object-cover"
+              data-testid="hero-image"
+            />
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-6 py-16 md:px-12" data-testid="home-highlights">
+        <div className="grid gap-6 md:grid-cols-3">
+          <article
+            className="border border-slate-200 bg-white p-6"
+            data-testid="home-highlight-quem-somos"
+          >
+            <h2
+              className="font-display text-2xl uppercase text-slate-900"
+              data-testid="home-highlight-quem-somos-title"
+            >
+              Quem Somos
+            </h2>
+            <p
+              className="mt-4 text-sm leading-relaxed text-slate-600"
+              data-testid="home-highlight-quem-somos-text"
+            >
+              A VICON é uma empresa brasileira especializada no segmento de impermeabilização.
+              Não somos apenas uma prestadora de serviços, somos uma empresa de soluções.
+            </p>
+          </article>
+          <article
+            className="border border-slate-200 bg-white p-6"
+            data-testid="home-highlight-missao"
+          >
+            <h2
+              className="font-display text-2xl uppercase text-slate-900"
+              data-testid="home-highlight-missao-title"
+            >
+              Missão
+            </h2>
+            <p
+              className="mt-4 text-sm leading-relaxed text-slate-600"
+              data-testid="home-highlight-missao-text"
+            >
+              Utilizar recursos tecnológicos e econômicos para oferecer ao cliente a verdadeira
+              solução para o problema, superando expectativas com eficiência e durabilidade.
+            </p>
+          </article>
+          <article
+            className="border border-slate-200 bg-white p-6"
+            data-testid="home-highlight-equipe"
+          >
+            <h2
+              className="font-display text-2xl uppercase text-slate-900"
+              data-testid="home-highlight-equipe-title"
+            >
+              Equipe
+            </h2>
+            <p
+              className="mt-4 text-sm leading-relaxed text-slate-600"
+              data-testid="home-highlight-equipe-text"
+            >
+              Funcionários tecnicamente capacitados e experientes para garantir tranquilidade,
+              confiança e segurança na obra.
+            </p>
+          </article>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const QuemSomos = () => {
+  return (
+    <div className="bg-white" data-testid="quem-somos-page">
+      <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="space-y-8" data-testid="quem-somos-content">
+            <p
+              className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+              data-testid="quem-somos-kicker"
+            >
+              Seção Institucional
+            </p>
+            <h1
+              className="font-display text-5xl uppercase text-slate-900"
+              data-testid="quem-somos-title"
+            >
+              Quem Somos
+            </h1>
+            <p
+              className="text-base leading-relaxed text-slate-600"
+              data-testid="quem-somos-definition"
+            >
+              A VICON é uma empresa brasileira especializada no segmento de impermeabilização.
+              Não somos apenas uma prestadora de serviços, somos uma empresa de soluções.
+            </p>
+            <div className="grid gap-6 md:grid-cols-2" data-testid="quem-somos-cards">
+              <article
+                className="border border-slate-200 bg-slate-50 p-6"
+                data-testid="quem-somos-missao-card"
+              >
+                <h2
+                  className="font-display text-2xl uppercase text-slate-900"
+                  data-testid="quem-somos-missao-title"
+                >
+                  Missão
+                </h2>
+                <p
+                  className="mt-4 text-sm leading-relaxed text-slate-600"
+                  data-testid="quem-somos-missao-text"
+                >
+                  Utilizar recursos tecnológicos e econômicos para oferecer ao cliente a verdadeira
+                  solução para o problema, superando expectativas com eficiência e durabilidade.
+                </p>
+              </article>
+              <article
+                className="border border-slate-200 bg-slate-50 p-6"
+                data-testid="quem-somos-equipe-card"
+              >
+                <h2
+                  className="font-display text-2xl uppercase text-slate-900"
+                  data-testid="quem-somos-equipe-title"
+                >
+                  Equipe
+                </h2>
+                <p
+                  className="mt-4 text-sm leading-relaxed text-slate-600"
+                  data-testid="quem-somos-equipe-text"
+                >
+                  Funcionários tecnicamente capacitados e experientes para garantir tranquilidade,
+                  confiança e segurança na obra.
+                </p>
+              </article>
+            </div>
+          </div>
+          <div className="relative" data-testid="quem-somos-image-wrapper">
+            <img
+              src={aboutImage}
+              alt="Equipe técnica em obra"
+              className="h-full w-full rounded-sm border border-slate-200 object-cover"
+              data-testid="quem-somos-image"
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const ImportanciaProjeto = () => {
+  return (
+    <div className="bg-[#F8FAFC]" data-testid="importancia-projeto-page">
+      <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
+        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="space-y-8" data-testid="importancia-projeto-content">
+            <p
+              className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+              data-testid="importancia-projeto-kicker"
+            >
+              Seção Técnica
+            </p>
+            <h1
+              className="font-display text-5xl uppercase text-slate-900"
+              data-testid="importancia-projeto-title"
+            >
+              A Importância do Projeto
+            </h1>
+            <p
+              className="text-base leading-relaxed text-slate-600"
+              data-testid="importancia-projeto-compliance"
+            >
+              Todos os projetos seguem rigorosamente as normas da ABNT NBR 9575/10
+              (Impermeabilização - Seleção e Projeto).
+            </p>
+            <ul className="space-y-4" data-testid="importancia-projeto-list">
+              {projectBullets.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-sm leading-relaxed text-slate-600"
+                  data-testid={`importancia-projeto-item-${slugify(item)}`}
+                >
+                  <CheckCircle2
+                    className="mt-1 h-5 w-5 text-amber-500"
+                    data-testid={`importancia-projeto-icon-${slugify(item)}`}
+                  />
+                  <span data-testid={`importancia-projeto-text-${slugify(item)}`}>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="relative" data-testid="importancia-projeto-image-wrapper">
+            <img
+              src={technicalImage}
+              alt="Detalhe técnico de impermeabilização em estrutura"
+              className="h-full w-full rounded-sm border border-slate-200 object-cover"
+              data-testid="importancia-projeto-image"
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const Sistemas = () => {
+  return (
+    <div className="bg-white" data-testid="sistemas-page">
+      <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
+        <div className="space-y-10">
+          <div className="space-y-4" data-testid="sistemas-header">
+            <p
+              className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+              data-testid="sistemas-kicker"
+            >
+              Catálogo de Soluções e Tecnologias
+            </p>
+            <h1
+              className="font-display text-5xl uppercase text-slate-900"
+              data-testid="sistemas-title"
+            >
+              Sistemas e Aplicações
+            </h1>
+          </div>
+          <div className="grid gap-6 lg:grid-cols-3" data-testid="sistemas-grid">
+            <article
+              className="border border-slate-200 bg-slate-50 p-6"
+              data-testid="sistemas-flexiveis-card"
+            >
+              <h2
+                className="font-display text-2xl uppercase text-slate-900"
+                data-testid="sistemas-flexiveis-title"
+              >
+                Sistemas Flexíveis
+              </h2>
+              <div className="mt-6 space-y-5" data-testid="sistemas-flexiveis-content">
+                {Object.entries(systemsFlexible).map(([category, items]) => (
+                  <div
+                    key={category}
+                    className="space-y-3"
+                    data-testid={`sistemas-flexiveis-${slugify(category)}`}
+                  >
+                    <h3
+                      className="text-sm font-semibold uppercase tracking-wider text-slate-700"
+                      data-testid={`sistemas-flexiveis-${slugify(category)}-title`}
+                    >
+                      {category}
+                    </h3>
+                    <ul className="space-y-2">
+                      {items.map((item) => (
+                        <li
+                          key={item}
+                          className="text-sm text-slate-600"
+                          data-testid={`sistemas-flexiveis-${slugify(category)}-${slugify(
+                            item,
+                          )}`}
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </article>
+            <article
+              className="border border-slate-200 bg-slate-50 p-6"
+              data-testid="sistemas-rigidos-card"
+            >
+              <h2
+                className="font-display text-2xl uppercase text-slate-900"
+                data-testid="sistemas-rigidos-title"
+              >
+                Sistemas Rígidos
+              </h2>
+              <ul className="mt-6 space-y-2" data-testid="sistemas-rigidos-list">
+                {systemsRigid.map((item) => (
+                  <li
+                    key={item}
+                    className="text-sm text-slate-600"
+                    data-testid={`sistemas-rigidos-${slugify(item)}`}
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <article
+              className="border border-slate-200 bg-slate-50 p-6"
+              data-testid="sistemas-aplicacoes-card"
+            >
+              <h2
+                className="font-display text-2xl uppercase text-slate-900"
+                data-testid="sistemas-aplicacoes-title"
+              >
+                Aplicações Específicas e Acessórios
+              </h2>
+              <div className="mt-6 space-y-5" data-testid="sistemas-aplicacoes-content">
+                {Object.entries(systemsApplications).map(([category, items]) => (
+                  <div
+                    key={category}
+                    className="space-y-3"
+                    data-testid={`sistemas-aplicacoes-${slugify(category)}`}
+                  >
+                    <h3
+                      className="text-sm font-semibold uppercase tracking-wider text-slate-700"
+                      data-testid={`sistemas-aplicacoes-${slugify(category)}-title`}
+                    >
+                      {category}
+                    </h3>
+                    <ul className="space-y-2">
+                      {items.map((item) => (
+                        <li
+                          key={item}
+                          className="text-sm text-slate-600"
+                          data-testid={`sistemas-aplicacoes-${slugify(category)}-${slugify(
+                            item,
+                          )}`}
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const Portfolio = () => {
+  return (
+    <div className="bg-[#F8FAFC]" data-testid="portfolio-page">
+      <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
+        <div className="space-y-6" data-testid="portfolio-header">
+          <p
+            className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+            data-testid="portfolio-kicker"
+          >
+            Portfólio e Prova Social
+          </p>
+          <h1
+            className="font-display text-5xl uppercase text-slate-900"
+            data-testid="portfolio-title"
+          >
+            Quem Confia.
+          </h1>
+        </div>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="portfolio-grid">
+          {clients.map((client) => (
+            <div
+              key={client}
+              className="flex items-center justify-center border border-slate-200 bg-white px-4 py-8 text-center"
+              data-testid={`portfolio-client-${slugify(client)}`}
+            >
+              <span
+                className="font-display text-sm uppercase tracking-[0.3em] text-slate-700"
+                data-testid={`portfolio-client-name-${slugify(client)}`}
+              >
+                {client}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const Contato = () => {
+  return (
+    <div className="bg-white" data-testid="contato-page">
+      <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
+        <div className="space-y-6" data-testid="contato-header">
+          <p
+            className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+            data-testid="contato-kicker"
+          >
+            Rodapé e Contatos
+          </p>
+          <h1
+            className="font-display text-5xl uppercase text-slate-900"
+            data-testid="contato-title"
+          >
+            Contato
+          </h1>
+        </div>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3" data-testid="contato-grid">
+          <article
+            className="border border-slate-200 bg-slate-50 p-6"
+            data-testid="contato-website-card"
+          >
+            <h2
+              className="font-display text-2xl uppercase text-slate-900"
+              data-testid="contato-website-title"
+            >
+              Website
+            </h2>
+            <a
+              href="https://www.vicon.eng.br"
+              className="mt-4 block text-sm font-semibold text-amber-600"
+              data-testid="contato-website-link"
+            >
+              www.vicon.eng.br
+            </a>
+          </article>
+          <article
+            className="border border-slate-200 bg-slate-50 p-6"
+            data-testid="contato-rs-card"
+          >
+            <h2
+              className="font-display text-2xl uppercase text-slate-900"
+              data-testid="contato-rs-title"
+            >
+              Unidade Rio Grande do Sul
+            </h2>
+            <p className="mt-4 text-sm text-slate-600" data-testid="contato-rs-address">
+              Rua Ernesto Alves, 137 - Floresta, Porto Alegre/RS - CEP 90220-190.
+            </p>
+            <p className="mt-2 text-sm text-slate-600" data-testid="contato-rs-phone">
+              Tel: (51) 3110.5688 / (51) 99762.1091
+            </p>
+          </article>
+          <article
+            className="border border-slate-200 bg-slate-50 p-6"
+            data-testid="contato-sp-card"
+          >
+            <h2
+              className="font-display text-2xl uppercase text-slate-900"
+              data-testid="contato-sp-title"
+            >
+              Unidade São Paulo
+            </h2>
+            <p className="mt-4 text-sm text-slate-600" data-testid="contato-sp-address">
+              Av. Água Fria, 415 - Sala 168 - Santana, São Paulo/SP.
+            </p>
+            <p className="mt-2 text-sm text-slate-600" data-testid="contato-sp-phone">
+              Tel: (11) 4119.4898
+            </p>
+          </article>
+        </div>
+      </section>
     </div>
   );
 };
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="quem-somos" element={<QuemSomos />} />
+          <Route path="importancia-do-projeto" element={<ImportanciaProjeto />} />
+          <Route path="sistemas-aplicacoes" element={<Sistemas />} />
+          <Route path="quem-confia" element={<Portfolio />} />
+          <Route path="contato" element={<Contato />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
