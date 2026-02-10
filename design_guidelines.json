@@ -1,0 +1,97 @@
+{
+  "identity": {
+    "name": "VICON Engenharia de Impermeabilização",
+    "persona": "The Technical Authority",
+    "tone": "Robust, Compliant, Engineered, Trustworthy",
+    "archetype": "Swiss & High-Contrast (Industrial Variant)",
+    "mission": "Soluções em Impermeabilização de Estruturas de Concreto Armado"
+  },
+  "typography": {
+    "primary_font": "Barlow Condensed",
+    "secondary_font": "Manrope",
+    "scale": {
+      "h1": "text-6xl md:text-7xl font-bold tracking-tight uppercase leading-none",
+      "h2": "text-4xl md:text-5xl font-semibold tracking-tight uppercase",
+      "h3": "text-2xl md:text-3xl font-medium tracking-normal",
+      "body": "text-base md:text-lg leading-relaxed text-slate-600",
+      "label": "text-sm font-bold tracking-widest uppercase text-slate-500"
+    },
+    "imports": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap"
+    ]
+  },
+  "colors": {
+    "theme": "light",
+    "palette": {
+      "primary": "#0F172A",
+      "secondary": "#F59E0B",
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "surface_highlight": "#F1F5F9",
+      "text_primary": "#0F172A",
+      "text_secondary": "#475569",
+      "border": "#E2E8F0",
+      "success": "#10B981",
+      "error": "#EF4444"
+    },
+    "usage": {
+      "hero_bg": "#F8FAFC",
+      "cta_primary": "#0F172A",
+      "cta_secondary": "#F59E0B",
+      "accent_elements": "#F59E0B"
+    }
+  },
+  "layout": {
+    "grid_system": "The Bento Grid (Mode A for Marketing, Mode B for Specs)",
+    "spacing": "Generous (2x standard). Use p-8, p-12, p-24.",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "sections": {
+      "hero": "Tetris Grid: Asymmetric split. Heavy typography on left, structural image on right.",
+      "about": "Overlap Layout: Text block overlapping a large technical image.",
+      "systems": "Bento Grid: 3 Columns. Flexible (Col 1), Rigid (Col 2), Specific (Col 3).",
+      "clients": "Marquee or Clean Grid: Monochrome logos with hover-to-color effect."
+    }
+  },
+  "components": {
+    "buttons": {
+      "style": "Sharp edges or minimal rounded-sm. Technical feel.",
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 uppercase tracking-widest text-sm font-bold px-8 py-4",
+      "secondary": "border-2 border-slate-900 text-slate-900 hover:bg-slate-50 uppercase tracking-widest text-sm font-bold px-8 py-4"
+    },
+    "cards": {
+      "style": "Flat, 1px border (slate-200), no shadow or subtle shadow-sm. Technical specs look.",
+      "hover": "border-amber-500 transition-colors duration-300"
+    },
+    "badges": {
+      "style": "Outline or solid pill. Font-mono or condensed.",
+      "certification": "border border-slate-300 text-slate-600 text-xs uppercase tracking-wider px-3 py-1"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_background": "https://images.unsplash.com/photo-1769284010649-125923d0f051?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85",
+      "about_team": "https://images.unsplash.com/photo-1628146023674-ede6049609b1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHxjaXZpbCUyMGVuZ2luZWVyJTIwY29uc3RydWN0aW9uJTIwc2l0ZSUyMHNhZmV0eSUyMGhlbG1ldCUyMGJsdWVwcmludHN8ZW58MHx8fHwxNzcwNzQ5OTk3fDA&ixlib=rb-4.1.0&q=85",
+      "technical_detail": "https://images.unsplash.com/photo-1769284023982-5dafd6c98026?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85",
+      "texture_overlay": "https://images.unsplash.com/photo-1768269378478-49d80e2320b7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwzfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85"
+    },
+    "logos": [
+      "https://images.pexels.com/photos/7464401/pexels-photo-7464401.jpeg",
+      "https://images.pexels.com/photos/9949426/pexels-photo-9949426.jpeg"
+    ]
+  },
+  "motion": {
+    "initial": { "opacity": 0, "y": 20 },
+    "animate": { "opacity": 1, "y": 0 },
+    "transition": { "duration": 0.6, "ease": [0.22, 1, 0.36, 1] },
+    "scroll_trigger": "Use framer-motion whileInView for section reveals."
+  },
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds. Use solid colors or subtle noise textures.",
+    "Typography must be hierarchical. Headings are massive, body is legible.",
+    "Use negative space aggressively. Don't crowd the technical specs.",
+    "Interactive elements must have clear hover states (color shift or border reveal).",
+    "All images must have alt text for accessibility.",
+    "Use 'data-testid' on all interactive elements."
+  ],
+  "instructions_to_main_agent": "Implement the landing page using the provided content strictly. Use the 'Barlow Condensed' font for all headings to give that industrial look. The 'Systems' section should be a highlight - use a Bento grid layout where each card describes a system (Flexible, Rigid, etc.). The 'Why Vicon' section should use a checklist style with technical icons (use Lucide-react). For the 'Clients' section, create a responsive grid or marquee of logos. Ensure the 'Contact' section in the footer is bold and easy to read."
+}
