@@ -235,7 +235,10 @@ const Home = () => {
           />
         </div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:px-12 lg:grid-cols-2">
-          <div className="space-y-8" data-testid="hero-content">
+          <div
+            className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700"
+            data-testid="hero-content"
+          >
             <p
               className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
               data-testid="hero-kicker"
@@ -279,7 +282,10 @@ const Home = () => {
               </Link>
             </div>
           </div>
-          <div className="relative" data-testid="hero-image-wrapper">
+          <div
+            className="relative animate-in fade-in zoom-in-95 duration-700 delay-150"
+            data-testid="hero-image-wrapper"
+          >
             <img
               src={heroImage}
               alt="Estrutura de concreto armado em obra"
@@ -292,7 +298,7 @@ const Home = () => {
       <section className="mx-auto max-w-7xl px-6 py-16 md:px-12" data-testid="home-highlights">
         <div className="grid gap-6 md:grid-cols-3">
           <article
-            className="border border-slate-200 bg-white p-6"
+            className="border border-slate-200 bg-white p-6 transition-colors duration-300 hover:border-amber-500"
             data-testid="home-highlight-quem-somos"
           >
             <h2
@@ -310,7 +316,7 @@ const Home = () => {
             </p>
           </article>
           <article
-            className="border border-slate-200 bg-white p-6"
+            className="border border-slate-200 bg-white p-6 transition-colors duration-300 hover:border-amber-500"
             data-testid="home-highlight-missao"
           >
             <h2
@@ -328,7 +334,7 @@ const Home = () => {
             </p>
           </article>
           <article
-            className="border border-slate-200 bg-white p-6"
+            className="border border-slate-200 bg-white p-6 transition-colors duration-300 hover:border-amber-500"
             data-testid="home-highlight-equipe"
           >
             <h2
@@ -378,7 +384,7 @@ const QuemSomos = () => {
             </p>
             <div className="grid gap-6 md:grid-cols-2" data-testid="quem-somos-cards">
               <article
-                className="border border-slate-200 bg-slate-50 p-6"
+                className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
                 data-testid="quem-somos-missao-card"
               >
                 <h2
@@ -396,7 +402,7 @@ const QuemSomos = () => {
                 </p>
               </article>
               <article
-                className="border border-slate-200 bg-slate-50 p-6"
+                className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
                 data-testid="quem-somos-equipe-card"
               >
                 <h2
@@ -505,7 +511,7 @@ const Sistemas = () => {
           </div>
           <div className="grid gap-6 lg:grid-cols-3" data-testid="sistemas-grid">
             <article
-              className="border border-slate-200 bg-slate-50 p-6"
+              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
               data-testid="sistemas-flexiveis-card"
             >
               <h2
@@ -545,7 +551,7 @@ const Sistemas = () => {
               </div>
             </article>
             <article
-              className="border border-slate-200 bg-slate-50 p-6"
+              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
               data-testid="sistemas-rigidos-card"
             >
               <h2
@@ -567,7 +573,7 @@ const Sistemas = () => {
               </ul>
             </article>
             <article
-              className="border border-slate-200 bg-slate-50 p-6"
+              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
               data-testid="sistemas-aplicacoes-card"
             >
               <h2
@@ -635,7 +641,7 @@ const Portfolio = () => {
           {clients.map((client) => (
             <div
               key={client}
-              className="flex items-center justify-center border border-slate-200 bg-white px-4 py-8 text-center"
+              className="flex items-center justify-center border border-slate-200 bg-white px-4 py-8 text-center transition-colors duration-300 hover:border-amber-500"
               data-testid={`portfolio-client-${slugify(client)}`}
             >
               <span
@@ -672,7 +678,7 @@ const Contato = () => {
         </div>
         <div className="mt-10 grid gap-6 lg:grid-cols-3" data-testid="contato-grid">
           <article
-            className="border border-slate-200 bg-slate-50 p-6"
+            className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
             data-testid="contato-website-card"
           >
             <h2
@@ -690,7 +696,7 @@ const Contato = () => {
             </a>
           </article>
           <article
-            className="border border-slate-200 bg-slate-50 p-6"
+            className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
             data-testid="contato-rs-card"
           >
             <h2
@@ -707,7 +713,7 @@ const Contato = () => {
             </p>
           </article>
           <article
-            className="border border-slate-200 bg-slate-50 p-6"
+            className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
             data-testid="contato-sp-card"
           >
             <h2
