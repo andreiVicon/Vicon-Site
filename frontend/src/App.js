@@ -153,7 +153,7 @@ const Layout = () => {
       <main className="flex-1" data-testid="site-main">
         <Outlet />
       </main>
-      <footer className="bg-slate-900 text-white" data-testid="site-footer">
+      <footer className="bg-sky-950 text-white" data-testid="site-footer">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 md:px-12">
           <div className="space-y-6" data-testid="footer-differentials">
             <p
