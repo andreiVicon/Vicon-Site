@@ -10,6 +10,8 @@ const technicalImage =
   "https://images.unsplash.com/photo-1769284023982-5dafd6c98026?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
 const textureOverlay =
   "https://images.unsplash.com/photo-1768269378478-49d80e2320b7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwzfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
+const viconLogo =
+  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/qzqdcpae_Logo%20Vicon%20HD.png";
 
 const slugify = (value) =>
   value
@@ -121,12 +123,13 @@ const Layout = () => {
       >
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           <div className="flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between">
-            <NavLink
-              to="/"
-              className="font-display text-2xl uppercase tracking-widest text-slate-900"
-              data-testid="nav-brand"
-            >
-              VICON Engenharia
+            <NavLink to="/" className="flex items-center" data-testid="nav-brand">
+              <img
+                src={viconLogo}
+                alt="VICON Engenharia de Impermeabilização"
+                className="h-12 w-auto object-contain"
+                data-testid="nav-logo-image"
+              />
             </NavLink>
             <nav className="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-wider text-slate-600 md:gap-6">
               {navItems.map((item) => (
@@ -154,7 +157,7 @@ const Layout = () => {
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 md:px-12">
           <div className="space-y-6" data-testid="footer-differentials">
             <p
-              className="text-sm font-bold uppercase tracking-[0.3em] text-amber-400"
+              className="text-sm font-bold uppercase tracking-[0.3em] text-sky-500"
               data-testid="footer-differentials-label"
             >
               Diferenciais Competitivos
@@ -163,7 +166,7 @@ const Layout = () => {
               {differentiators.map((item) => (
                 <p
                   key={item}
-                  className="text-sm text-slate-200"
+                  className="text-sm text-gray-100"
                   data-testid={`footer-differential-${slugify(item)}`}
                 >
                   {item}
@@ -173,19 +176,19 @@ const Layout = () => {
           </div>
           <div className="space-y-6" data-testid="footer-contacts">
             <p
-              className="text-sm font-bold uppercase tracking-[0.3em] text-amber-400"
+              className="text-sm font-bold uppercase tracking-[0.3em] text-sky-500"
               data-testid="footer-contact-label"
             >
               Contatos
             </p>
-            <div className="space-y-4 text-sm text-slate-200">
+            <div className="space-y-4 text-sm text-gray-100">
               <div className="space-y-2" data-testid="footer-website-block">
                 <p className="font-semibold" data-testid="footer-website-title">
                   Website
                 </p>
                 <a
                   href="https://www.vicon.eng.br"
-                  className="text-amber-300 transition-colors hover:text-amber-200"
+                  className="text-sky-500 transition-colors hover:text-sky-400"
                   data-testid="footer-website-link"
                 >
                   www.vicon.eng.br
@@ -240,7 +243,7 @@ const Home = () => {
             data-testid="hero-content"
           >
             <p
-              className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+              className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
               data-testid="hero-kicker"
             >
               VICON Engenharia de Impermeabilização
@@ -268,14 +271,14 @@ const Home = () => {
             <div className="flex flex-wrap gap-4" data-testid="hero-actions">
               <Link
                 to="/sistemas-aplicacoes"
-                className="rounded-sm bg-slate-900 px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-white transition-colors hover:bg-slate-800"
+              className="rounded-sm bg-sky-950 px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-white transition-colors hover:bg-sky-900"
                 data-testid="hero-action-sistemas"
               >
                 Sistemas e Aplicações
               </Link>
               <Link
                 to="/quem-somos"
-                className="rounded-sm border-2 border-slate-900 px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-slate-900 transition-colors hover:bg-slate-50"
+              className="rounded-sm border-2 border-sky-950 px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-sky-950 transition-colors hover:bg-slate-50"
                 data-testid="hero-action-quem-somos"
               >
                 Quem Somos
@@ -298,7 +301,7 @@ const Home = () => {
       <section className="mx-auto max-w-7xl px-6 py-16 md:px-12" data-testid="home-highlights">
         <div className="grid gap-6 md:grid-cols-3">
           <article
-            className="border border-slate-200 bg-white p-6 transition-colors duration-300 hover:border-amber-500"
+            className="border border-slate-200 bg-white p-6 transition-colors duration-300 hover:border-sky-500"
             data-testid="home-highlight-quem-somos"
           >
             <h2
@@ -316,7 +319,7 @@ const Home = () => {
             </p>
           </article>
           <article
-            className="border border-slate-200 bg-white p-6 transition-colors duration-300 hover:border-amber-500"
+            className="border border-slate-200 bg-white p-6 transition-colors duration-300 hover:border-sky-500"
             data-testid="home-highlight-missao"
           >
             <h2
@@ -334,7 +337,7 @@ const Home = () => {
             </p>
           </article>
           <article
-            className="border border-slate-200 bg-white p-6 transition-colors duration-300 hover:border-amber-500"
+            className="border border-slate-200 bg-white p-6 transition-colors duration-300 hover:border-sky-500"
             data-testid="home-highlight-equipe"
           >
             <h2
@@ -364,7 +367,7 @@ const QuemSomos = () => {
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="space-y-8" data-testid="quem-somos-content">
             <p
-              className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+              className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
               data-testid="quem-somos-kicker"
             >
               Seção Institucional
@@ -384,7 +387,7 @@ const QuemSomos = () => {
             </p>
             <div className="grid gap-6 md:grid-cols-2" data-testid="quem-somos-cards">
               <article
-                className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
+                className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
                 data-testid="quem-somos-missao-card"
               >
                 <h2
@@ -402,7 +405,7 @@ const QuemSomos = () => {
                 </p>
               </article>
               <article
-                className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
+                className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
                 data-testid="quem-somos-equipe-card"
               >
                 <h2
@@ -442,7 +445,7 @@ const ImportanciaProjeto = () => {
         <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
           <div className="space-y-8" data-testid="importancia-projeto-content">
             <p
-              className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+              className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
               data-testid="importancia-projeto-kicker"
             >
               Seção Técnica
@@ -464,11 +467,11 @@ const ImportanciaProjeto = () => {
               {projectBullets.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-slate-600"
+                  className="flex items-start gap-4 text-sm leading-relaxed text-slate-600"
                   data-testid={`importancia-projeto-item-${slugify(item)}`}
                 >
                   <CheckCircle2
-                    className="mt-1 h-5 w-5 text-amber-500"
+                    className="mt-1 h-5 w-5 flex-shrink-0 text-sky-500"
                     data-testid={`importancia-projeto-icon-${slugify(item)}`}
                   />
                   <span data-testid={`importancia-projeto-text-${slugify(item)}`}>{item}</span>
@@ -511,7 +514,7 @@ const Sistemas = () => {
           </div>
           <div className="grid gap-6 lg:grid-cols-3" data-testid="sistemas-grid">
             <article
-              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
+              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
               data-testid="sistemas-flexiveis-card"
             >
               <h2
@@ -551,7 +554,7 @@ const Sistemas = () => {
               </div>
             </article>
             <article
-              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
+              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
               data-testid="sistemas-rigidos-card"
             >
               <h2
@@ -573,7 +576,7 @@ const Sistemas = () => {
               </ul>
             </article>
             <article
-              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
+              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
               data-testid="sistemas-aplicacoes-card"
             >
               <h2
@@ -625,7 +628,7 @@ const Portfolio = () => {
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
         <div className="space-y-6" data-testid="portfolio-header">
           <p
-            className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+            className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
             data-testid="portfolio-kicker"
           >
             Portfólio e Prova Social
@@ -641,7 +644,7 @@ const Portfolio = () => {
           {clients.map((client) => (
             <div
               key={client}
-              className="flex items-center justify-center border border-slate-200 bg-white px-4 py-8 text-center transition-colors duration-300 hover:border-amber-500"
+              className="flex items-center justify-center border border-slate-200 bg-white px-4 py-8 text-center transition-colors duration-300 hover:border-sky-500"
               data-testid={`portfolio-client-${slugify(client)}`}
             >
               <span
@@ -664,7 +667,7 @@ const Contato = () => {
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
         <div className="space-y-6" data-testid="contato-header">
           <p
-            className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+            className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
             data-testid="contato-kicker"
           >
             Rodapé e Contatos
@@ -678,7 +681,7 @@ const Contato = () => {
         </div>
         <div className="mt-10 grid gap-6 lg:grid-cols-3" data-testid="contato-grid">
           <article
-            className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
+            className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
             data-testid="contato-website-card"
           >
             <h2
@@ -689,14 +692,14 @@ const Contato = () => {
             </h2>
             <a
               href="https://www.vicon.eng.br"
-              className="mt-4 block text-sm font-semibold text-amber-600"
+              className="mt-4 block text-sm font-semibold text-sky-500"
               data-testid="contato-website-link"
             >
               www.vicon.eng.br
             </a>
           </article>
           <article
-            className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
+            className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
             data-testid="contato-rs-card"
           >
             <h2
@@ -713,7 +716,7 @@ const Contato = () => {
             </p>
           </article>
           <article
-            className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-amber-500"
+            className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
             data-testid="contato-sp-card"
           >
             <h2
