@@ -86,58 +86,58 @@ const systemsApplications = {
 const clients = [
   {
     name: "Canopus",
-    logo: "https://images.seeklogo.com/logo-png/48/1/construtora-canopus-logo-png_seeklogo-486427.png",
+    logo: "/logos/canopus.png",
   },
   { name: "ABF Developments" },
   { name: "EMCCAMP Residencial" },
   { name: "Morana" },
   {
     name: "MRV Engenharia",
-    logo: "https://images.seeklogo.com/logo-png/19/1/mrv-engenharia-logo-png_seeklogo-190953.png",
+    logo: "/logos/mrv-engenharia.png",
   },
   {
     name: "Melnick",
-    logo: "https://www.melnick.com.br/wp-content/uploads/2022/03/Logo-colorida.b388bf13.svg",
+    logo: "/logos/melnick.svg",
   },
   {
     name: "Cyrela",
-    logo: "https://images.seeklogo.com/logo-png/3/1/cyrela-brazil-realty-logo-png_seeklogo-37784.png",
+    logo: "/logos/cyrela.png",
   },
   { name: "Direcional" },
   {
     name: "Gafisa",
-    logo: "https://seeklogo.com/images/G/gafisa-logo-02BFD370E4-seeklogo.com.png",
+    logo: "/logos/gafisa.png",
   },
   { name: "Construtora Sousa Araujo" },
   {
     name: "McDonald's",
-    logo: "https://www.logo.wine/a/logo/McDonald%27s/McDonald%27s-Logo.wine.svg",
+    logo: "/logos/mcdonalds.svg",
   },
   {
     name: "Multiplan",
-    logo: "https://images.seeklogo.com/logo-png/9/1/multiplan-logo-png_seeklogo-95991.png",
+    logo: "/logos/multiplan.png",
   },
   {
     name: "Colégio Farroupilha",
-    logo: "https://colegiofarroupilha.poa.br/wp-content/uploads/2025/04/logo_horizontal.svg",
+    logo: "/logos/colegio-farroupilha.svg",
   },
   { name: "Encorp" },
   {
     name: "Weatherford",
-    logo: "https://images.seeklogo.com/logo-png/15/1/weatherford-logo-png_seeklogo-151848.png",
+    logo: "/logos/weatherford.png",
   },
   {
     name: "Tenda",
-    logo: "https://images.seeklogo.com/logo-png/3/1/construtora-tenda-s-a-logo-png_seeklogo-34819.png",
+    logo: "/logos/tenda.png",
   },
   {
     name: "Auxiliadora Predial",
-    logo: "https://images.seeklogo.com/logo-png/26/1/auxiliadora-predial-logo-png_seeklogo-268333.png",
+    logo: "/logos/auxiliadora-predial.png",
   },
   { name: "Econ" },
   {
     name: "Lojas Renner",
-    logo: "https://images.seeklogo.com/logo-png/61/1/lojas-renner-logo-png_seeklogo-615987.png",
+    logo: "/logos/lojas-renner.png",
   },
   { name: "Multitek Engenharia" },
   { name: "Roque Chies Empreendimentos" },
