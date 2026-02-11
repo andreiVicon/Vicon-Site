@@ -798,12 +798,12 @@ const ObrasRealizadas = () => {
             <img
               src={obra.image}
               alt={`Imagem da obra ${obra.name}`}
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              className="h-full w-full scale-100 object-cover transition-transform duration-300 group-hover:scale-105"
               data-testid={`obras-card-image-${slug}`}
             />
           ) : (
             <div
-              className="flex aspect-[4/3] items-center justify-center bg-slate-200 transition-transform duration-300 group-hover:scale-105"
+              className="flex aspect-[4/3] scale-100 items-center justify-center bg-slate-200 transition-transform duration-300 group-hover:scale-105"
               data-testid={`obras-card-placeholder-${slug}`}
             >
               <Building2
@@ -842,7 +842,7 @@ const ObrasRealizadas = () => {
             Obras Realizadas
           </p>
           <h1
-            className="font-display text-5xl uppercase text-sky-950"
+            className="font-display text-5xl text-sky-950"
             data-testid="obras-hero-title"
           >
             Nosso Portfólio
