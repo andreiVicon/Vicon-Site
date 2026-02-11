@@ -500,7 +500,7 @@ const Sistemas = () => {
         <div className="space-y-10">
           <div className="space-y-4" data-testid="sistemas-header">
             <p
-              className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600"
+              className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
               data-testid="sistemas-kicker"
             >
               Catálogo de Soluções e Tecnologias
