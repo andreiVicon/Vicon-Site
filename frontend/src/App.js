@@ -24,6 +24,7 @@ const navItems = [
   { label: "Quem Somos", path: "/quem-somos" },
   { label: "Importância do Projeto", path: "/importancia-do-projeto" },
   { label: "Sistemas e Aplicações", path: "/sistemas-aplicacoes" },
+  { label: "Obras Realizadas", path: "/obras-realizadas" },
   { label: "Quem Confia", path: "/quem-confia" },
   { label: "Contato", path: "/contato" },
 ];
@@ -147,6 +148,32 @@ const differentiators = [
   "Garantia integral de serviços e materiais.",
   "Cumprimento rigoroso dos prazos de entrega.",
   "Atendimento pleno às normas e legislações.",
+];
+
+const obrasSP = [
+  { name: "Today Pompeia", location: "São Paulo", image: "placeholder" },
+  { name: "Today Joaquim Tavora", location: "São Paulo", image: "placeholder" },
+  { name: "Terrazo Di Dante", location: "São Paulo", image: "placeholder" },
+  { name: "Tangará", location: "São Paulo", image: "placeholder" },
+  { name: "Sou Viver Florença", location: "São Paulo", image: "placeholder" },
+  { name: "Sensia Galleria (MRV)", location: "São Paulo", image: "placeholder" },
+  { name: "Sensia Prado (MRV)", location: "São Paulo", image: "placeholder" },
+  { name: "Do It Faria Lima", location: "São Paulo", image: "placeholder" },
+  { name: "Do It Pinheiro", location: "São Paulo", image: "placeholder" },
+  { name: "View Butantã", location: "São Paulo", image: "placeholder" },
+  { name: "Grand Reserva", location: "São Paulo", image: "placeholder" },
+];
+
+const obrasRS = [
+  { name: "Grand Park (Canoas)", location: "Rio Grande do Sul", image: "placeholder" },
+  { name: "Hola Sunset", location: "Rio Grande do Sul", image: "placeholder" },
+  { name: "La Palma", location: "Rio Grande do Sul", image: "placeholder" },
+  { name: "Bem Viver Zona Sul", location: "Rio Grande do Sul", image: "placeholder" },
+  { name: "Porto Pacifico", location: "Rio Grande do Sul", image: "placeholder" },
+  { name: "Canto dos Passaros", location: "Rio Grande do Sul", image: "placeholder" },
+  { name: "Ville Essence", location: "Rio Grande do Sul", image: "placeholder" },
+  { name: "Palacio da Justiça", location: "Rio Grande do Sul", image: "placeholder" },
+  { name: "Jockey Club", location: "Rio Grande do Sul", image: "placeholder" },
 ];
 
 const Layout = () => {
@@ -752,6 +779,134 @@ const Portfolio = () => {
   );
 };
 
+const ObrasRealizadas = () => {
+  const renderCard = (obra, index, regionKey) => {
+    const slug = slugify(`${regionKey}-${obra.name}`);
+    const hasImage = obra.image && obra.image !== "placeholder";
+
+    return (
+      <article
+        key={obra.name}
+        className="group rounded-2xl border border-slate-200 bg-white p-5 transition-shadow duration-300 hover:shadow-xl"
+        data-testid={`obras-card-${slug}`}
+      >
+        <div
+          className="overflow-hidden rounded-xl border border-slate-100"
+          data-testid={`obras-card-media-${slug}`}
+        >
+          {hasImage ? (
+            <img
+              src={obra.image}
+              alt={`Imagem da obra ${obra.name}`}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              data-testid={`obras-card-image-${slug}`}
+            />
+          ) : (
+            <div
+              className="flex aspect-[4/3] items-center justify-center bg-slate-200 transition-transform duration-300 group-hover:scale-105"
+              data-testid={`obras-card-placeholder-${slug}`}
+            >
+              <Building2
+                className="h-10 w-10 text-slate-500"
+                data-testid={`obras-card-placeholder-icon-${slug}`}
+              />
+            </div>
+          )}
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <h3
+            className="font-display text-lg font-bold text-sky-950 transition-colors group-hover:text-sky-500"
+            data-testid={`obras-card-title-${slug}`}
+          >
+            {obra.name}
+          </h3>
+          <span
+            className="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-500"
+            data-testid={`obras-card-badge-${slug}`}
+          >
+            {obra.location}
+          </span>
+        </div>
+      </article>
+    );
+  };
+
+  return (
+    <div className="bg-white" data-testid="obras-realizadas-page">
+      <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
+        <div className="space-y-4 text-center" data-testid="obras-hero">
+          <p
+            className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
+            data-testid="obras-hero-kicker"
+          >
+            Nosso Portfólio
+          </p>
+          <h1
+            className="font-display text-5xl uppercase text-sky-950"
+            data-testid="obras-hero-title"
+          >
+            Nosso Portfólio
+          </h1>
+          <p
+            className="text-base leading-relaxed text-slate-600"
+            data-testid="obras-hero-subtitle"
+          >
+            Excelência técnica em obras residenciais e corporativas em SP e RS.
+          </p>
+        </div>
+
+        <div className="mt-16 space-y-16" data-testid="obras-sections">
+          <section className="space-y-6" data-testid="obras-sp-section">
+            <div className="space-y-2">
+              <h2
+                className="font-display text-3xl uppercase text-sky-950"
+                data-testid="obras-sp-title"
+              >
+                Obras em São Paulo (SP)
+              </h2>
+              <p
+                className="text-sm uppercase tracking-[0.3em] text-gray-500"
+                data-testid="obras-sp-kicker"
+              >
+                Destaque principal
+              </p>
+            </div>
+            <div
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+              data-testid="obras-sp-grid"
+            >
+              {obrasSP.map((obra, index) => renderCard(obra, index, "sp"))}
+            </div>
+          </section>
+
+          <section className="space-y-6" data-testid="obras-rs-section">
+            <div className="space-y-2">
+              <h2
+                className="font-display text-3xl uppercase text-sky-950"
+                data-testid="obras-rs-title"
+              >
+                Obras no Rio Grande do Sul (RS)
+              </h2>
+              <p
+                className="text-sm uppercase tracking-[0.3em] text-gray-500"
+                data-testid="obras-rs-kicker"
+              >
+                Rio Grande do Sul
+              </p>
+            </div>
+            <div
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+              data-testid="obras-rs-grid"
+            >
+              {obrasRS.map((obra, index) => renderCard(obra, index, "rs"))}
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  );
+};
+
 const Contato = () => {
   return (
     <div className="bg-white" data-testid="contato-page">
@@ -838,6 +993,7 @@ function App() {
           <Route path="quem-somos" element={<QuemSomos />} />
           <Route path="importancia-do-projeto" element={<ImportanciaProjeto />} />
           <Route path="sistemas-aplicacoes" element={<Sistemas />} />
+          <Route path="obras-realizadas" element={<ObrasRealizadas />} />
           <Route path="quem-confia" element={<Portfolio />} />
           <Route path="contato" element={<Contato />} />
         </Route>
