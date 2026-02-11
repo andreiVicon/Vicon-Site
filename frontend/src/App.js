@@ -84,26 +84,48 @@ const systemsApplications = {
 };
 
 const clients = [
-  "Canopus",
-  "ABF Developments",
-  "EMCCAMP Residencial",
-  "Morana",
-  "MRV Engenharia",
-  "Melnick",
-  "Direcional",
-  "Gafisa",
-  "Construtora Sousa Araujo",
-  "McDonald's",
-  "Multiplan",
-  "Colégio Farroupilha",
-  "Encorp",
-  "Weatherford",
-  "Tenda",
-  "Auxiliadora Predial",
-  "Econ",
-  "Renner",
-  "Multitek Engenharia",
-  "Roque Chies Empreendimentos",
+  {
+    name: "Canopus",
+    logo: "https://logo.clearbit.com/canopus.com.br?size=256",
+  },
+  { name: "ABF Developments" },
+  { name: "EMCCAMP Residencial" },
+  { name: "Morana" },
+  {
+    name: "MRV Engenharia",
+    logo: "https://logo.clearbit.com/mrv.com.br?size=256",
+  },
+  { name: "Melnick", logo: "https://logo.clearbit.com/melnick.com.br?size=256" },
+  { name: "Cyrela", logo: "https://logo.clearbit.com/cyrela.com.br?size=256" },
+  { name: "Direcional" },
+  { name: "Gafisa", logo: "https://logo.clearbit.com/gafisa.com.br?size=256" },
+  { name: "Construtora Sousa Araujo" },
+  { name: "McDonald's", logo: "https://logo.clearbit.com/mcdonalds.com?size=256" },
+  {
+    name: "Multiplan",
+    logo: "https://logo.clearbit.com/multiplan.com.br?size=256",
+  },
+  {
+    name: "Colégio Farroupilha",
+    logo: "https://logo.clearbit.com/colegiofarroupilha.com.br?size=256",
+  },
+  { name: "Encorp" },
+  {
+    name: "Weatherford",
+    logo: "https://logo.clearbit.com/weatherford.com?size=256",
+  },
+  { name: "Tenda", logo: "https://logo.clearbit.com/tenda.com?size=256" },
+  {
+    name: "Auxiliadora Predial",
+    logo: "https://logo.clearbit.com/auxiliadorapredial.com.br?size=256",
+  },
+  { name: "Econ" },
+  {
+    name: "Lojas Renner",
+    logo: "https://logo.clearbit.com/lojasrenner.com.br?size=256",
+  },
+  { name: "Multitek Engenharia" },
+  { name: "Roque Chies Empreendimentos" },
 ];
 
 const differentiators = [
@@ -122,12 +144,12 @@ const Layout = () => {
         data-testid="site-header"
       >
         <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <div className="flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-3 py-2 md:flex-row md:items-center md:justify-between">
             <NavLink to="/" className="flex items-center" data-testid="nav-brand">
               <img
                 src={viconLogo}
                 alt="VICON Engenharia de Impermeabilização"
-                className="h-12 w-auto object-contain"
+                className="h-20 w-auto object-contain"
                 data-testid="nav-logo-image"
               />
             </NavLink>
@@ -643,16 +665,30 @@ const Portfolio = () => {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="portfolio-grid">
           {clients.map((client) => (
             <div
-              key={client}
-              className="flex items-center justify-center border border-slate-200 bg-white px-4 py-8 text-center transition-colors duration-300 hover:border-sky-500"
-              data-testid={`portfolio-client-${slugify(client)}`}
+              key={client.name}
+              className="group flex items-center justify-center border border-slate-200 bg-white px-4 py-8 text-center transition-colors duration-300 hover:border-sky-500"
+              data-testid={`portfolio-client-${slugify(client.name)}`}
             >
-              <span
-                className="font-display text-sm uppercase tracking-[0.3em] text-slate-700"
-                data-testid={`portfolio-client-name-${slugify(client)}`}
+              <div
+                className="flex h-24 w-full items-center justify-center"
+                data-testid={`portfolio-client-wrapper-${slugify(client.name)}`}
               >
-                {client}
-              </span>
+                {client.logo ? (
+                  <img
+                    src={client.logo}
+                    alt={`Logo ${client.name}`}
+                    className="h-24 w-full object-contain grayscale transition duration-300 group-hover:grayscale-0"
+                    data-testid={`portfolio-client-logo-${slugify(client.name)}`}
+                  />
+                ) : (
+                  <span
+                    className="font-display text-sm uppercase tracking-[0.3em] text-slate-700"
+                    data-testid={`portfolio-client-name-${slugify(client.name)}`}
+                  >
+                    {client.name}
+                  </span>
+                )}
+              </div>
             </div>
           ))}
         </div>
