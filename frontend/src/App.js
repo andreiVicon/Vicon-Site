@@ -5,7 +5,7 @@ import { CheckCircle2 } from "lucide-react";
 const heroImage =
   "https://images.unsplash.com/photo-1769284010649-125923d0f051?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
 const aboutImage =
-  "https://images.unsplash.com/photo-1628146023674-ede6049609b1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHxjaXZpbCUyMGVuZ2luZWVyJTIwY29uc3RydWN0aW9uJTIwc2l0ZSUyMHNhZmV0eSUyMGhlbG1ldCUyMGJsdWVwcmludHN8ZW58MHx8fHwxNzcwNzQ5OTk3fDA&ixlib=rb-4.1.0&q=85";
+  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/wn29zows_Capa%20folder25.JPG";
 const technicalImage =
   "https://images.unsplash.com/photo-1769284023982-5dafd6c98026?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
 const textureOverlay =
@@ -461,11 +461,14 @@ const QuemSomos = () => {
               </article>
             </div>
           </div>
-          <div className="relative" data-testid="quem-somos-image-wrapper">
+          <div
+            className="relative min-h-[400px] w-full"
+            data-testid="quem-somos-image-wrapper"
+          >
             <img
               src={aboutImage}
               alt="Equipe técnica em obra"
-              className="h-full w-full rounded-sm border border-slate-200 object-cover"
+              className="h-full w-full rounded-2xl object-cover object-center shadow-lg"
               data-testid="quem-somos-image"
             />
           </div>
