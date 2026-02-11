@@ -42,6 +42,7 @@ Website: www.vicon.eng.br. Unidade Rio Grande do Sul: Rua Ernesto Alves, 137 - F
 - Catálogo de Sistemas e Aplicações em 3 categorias.
 - Portfólio “Quem Confia” com grid de clientes.
 - Rodapé com diferenciais competitivos e contatos completos.
+- Rebranding aplicado com logo oficial e paleta azul corporativa (primária e secundária).
 - Atributos data-testid em todos os elementos críticos e interativos.
 
 ## Backlog Prioritário
