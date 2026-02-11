@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, NavLink, Link, Outlet } from "react-route
 import { CheckCircle2, Layers, Shield, Building2 } from "lucide-react";
 
 const heroBackground =
-  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/h06wa3l9_Gemini_Generated_Image_b89jgxb89jgxb89j.png";
+  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/wn29zows_Capa%20folder25.JPG";
 const aboutImage =
   "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/wn29zows_Capa%20folder25.JPG";
 const technicalImage =
