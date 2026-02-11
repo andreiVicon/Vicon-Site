@@ -46,6 +46,7 @@ Website: www.vicon.eng.br. Unidade Rio Grande do Sul: Rua Ernesto Alves, 137 - F
 - Seção Quem Confia com logotipos oficiais armazenados localmente e fallback em texto.
 - Imagem institucional de Quem Somos atualizada com foto oficial da empresa.
 - Seção Sistemas e Aplicações redesenhada com cards clean, ícones e micro-interações.
+- Hero atualizado com background institucional e overlay em azul marinho para contraste.
 - Atributos data-testid em todos os elementos críticos e interativos.
 
 ## Backlog Prioritário
