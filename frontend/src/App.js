@@ -1,6 +1,6 @@
 import "@/App.css";
 import { BrowserRouter, Routes, Route, NavLink, Link, Outlet } from "react-router-dom";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Layers, Shield, Building2 } from "lucide-react";
 
 const heroImage =
   "https://images.unsplash.com/photo-1769284010649-125923d0f051?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
@@ -535,10 +535,10 @@ const ImportanciaProjeto = () => {
 
 const Sistemas = () => {
   return (
-    <div className="bg-white" data-testid="sistemas-page">
+    <div className="bg-slate-50" data-testid="sistemas-page">
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
-        <div className="space-y-10">
-          <div className="space-y-4" data-testid="sistemas-header">
+        <div className="space-y-12">
+          <div className="space-y-4 text-center" data-testid="sistemas-header">
             <p
               className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
               data-testid="sistemas-kicker"
@@ -551,19 +551,29 @@ const Sistemas = () => {
             >
               Sistemas e Aplicações
             </h1>
+            <div
+              className="mx-auto h-1 w-24 bg-sky-500"
+              data-testid="sistemas-title-underline"
+            />
           </div>
-          <div className="grid gap-6 lg:grid-cols-3" data-testid="sistemas-grid">
+          <div className="grid gap-8 lg:grid-cols-3" data-testid="sistemas-grid">
             <article
-              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
+              className="group rounded-2xl border border-slate-200 border-b-4 border-transparent bg-white p-8 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-sky-500 hover:shadow-xl"
               data-testid="sistemas-flexiveis-card"
             >
-              <h2
-                className="font-display text-2xl uppercase text-slate-900"
-                data-testid="sistemas-flexiveis-title"
-              >
-                Sistemas Flexíveis
-              </h2>
-              <div className="mt-6 space-y-5" data-testid="sistemas-flexiveis-content">
+              <div className="space-y-4" data-testid="sistemas-flexiveis-header">
+                <Layers
+                  className="h-8 w-8 text-sky-500"
+                  data-testid="sistemas-flexiveis-icon"
+                />
+                <h2
+                  className="font-display text-2xl font-bold uppercase text-sky-950"
+                  data-testid="sistemas-flexiveis-title"
+                >
+                  Sistemas Flexíveis
+                </h2>
+              </div>
+              <div className="mt-6 space-y-6" data-testid="sistemas-flexiveis-content">
                 {Object.entries(systemsFlexible).map(([category, items]) => (
                   <div
                     key={category}
@@ -571,7 +581,7 @@ const Sistemas = () => {
                     data-testid={`sistemas-flexiveis-${slugify(category)}`}
                   >
                     <h3
-                      className="text-sm font-semibold uppercase tracking-wider text-slate-700"
+                      className="text-xs font-semibold uppercase tracking-wide text-gray-500"
                       data-testid={`sistemas-flexiveis-${slugify(category)}-title`}
                     >
                       {category}
@@ -580,12 +590,24 @@ const Sistemas = () => {
                       {items.map((item) => (
                         <li
                           key={item}
-                          className="text-sm text-slate-600"
+                          className="flex items-start gap-2 text-sm leading-relaxed text-slate-600"
                           data-testid={`sistemas-flexiveis-${slugify(category)}-${slugify(
                             item,
                           )}`}
                         >
-                          {item}
+                          <span
+                            className="mt-2 h-2 w-2 rounded-sm bg-sky-500"
+                            data-testid={`sistemas-flexiveis-${slugify(
+                              category,
+                            )}-${slugify(item)}-bullet`}
+                          />
+                          <span
+                            data-testid={`sistemas-flexiveis-${slugify(
+                              category,
+                            )}-${slugify(item)}-text`}
+                          >
+                            {item}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -594,38 +616,51 @@ const Sistemas = () => {
               </div>
             </article>
             <article
-              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
+              className="group rounded-2xl border border-slate-200 border-b-4 border-transparent bg-white p-8 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-sky-500 hover:shadow-xl"
               data-testid="sistemas-rigidos-card"
             >
-              <h2
-                className="font-display text-2xl uppercase text-slate-900"
-                data-testid="sistemas-rigidos-title"
-              >
-                Sistemas Rígidos
-              </h2>
+              <div className="space-y-4" data-testid="sistemas-rigidos-header">
+                <Shield className="h-8 w-8 text-sky-500" data-testid="sistemas-rigidos-icon" />
+                <h2
+                  className="font-display text-2xl font-bold uppercase text-sky-950"
+                  data-testid="sistemas-rigidos-title"
+                >
+                  Sistemas Rígidos
+                </h2>
+              </div>
               <ul className="mt-6 space-y-2" data-testid="sistemas-rigidos-list">
                 {systemsRigid.map((item) => (
                   <li
                     key={item}
-                    className="text-sm text-slate-600"
+                    className="flex items-start gap-2 text-sm leading-relaxed text-slate-600"
                     data-testid={`sistemas-rigidos-${slugify(item)}`}
                   >
-                    {item}
+                    <span
+                      className="mt-2 h-2 w-2 rounded-sm bg-sky-500"
+                      data-testid={`sistemas-rigidos-${slugify(item)}-bullet`}
+                    />
+                    <span data-testid={`sistemas-rigidos-${slugify(item)}-text`}>{item}</span>
                   </li>
                 ))}
               </ul>
             </article>
             <article
-              className="border border-slate-200 bg-slate-50 p-6 transition-colors duration-300 hover:border-sky-500"
+              className="group rounded-2xl border border-slate-200 border-b-4 border-transparent bg-white p-8 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-sky-500 hover:shadow-xl"
               data-testid="sistemas-aplicacoes-card"
             >
-              <h2
-                className="font-display text-2xl uppercase text-slate-900"
-                data-testid="sistemas-aplicacoes-title"
-              >
-                Aplicações Específicas e Acessórios
-              </h2>
-              <div className="mt-6 space-y-5" data-testid="sistemas-aplicacoes-content">
+              <div className="space-y-4" data-testid="sistemas-aplicacoes-header">
+                <Building2
+                  className="h-8 w-8 text-sky-500"
+                  data-testid="sistemas-aplicacoes-icon"
+                />
+                <h2
+                  className="font-display text-2xl font-bold uppercase text-sky-950"
+                  data-testid="sistemas-aplicacoes-title"
+                >
+                  Aplicações Específicas e Acessórios
+                </h2>
+              </div>
+              <div className="mt-6 space-y-6" data-testid="sistemas-aplicacoes-content">
                 {Object.entries(systemsApplications).map(([category, items]) => (
                   <div
                     key={category}
@@ -633,7 +668,7 @@ const Sistemas = () => {
                     data-testid={`sistemas-aplicacoes-${slugify(category)}`}
                   >
                     <h3
-                      className="text-sm font-semibold uppercase tracking-wider text-slate-700"
+                      className="text-xs font-semibold uppercase tracking-wide text-gray-500"
                       data-testid={`sistemas-aplicacoes-${slugify(category)}-title`}
                     >
                       {category}
@@ -642,12 +677,24 @@ const Sistemas = () => {
                       {items.map((item) => (
                         <li
                           key={item}
-                          className="text-sm text-slate-600"
+                          className="flex items-start gap-2 text-sm leading-relaxed text-slate-600"
                           data-testid={`sistemas-aplicacoes-${slugify(category)}-${slugify(
                             item,
                           )}`}
                         >
-                          {item}
+                          <span
+                            className="mt-2 h-2 w-2 rounded-sm bg-sky-500"
+                            data-testid={`sistemas-aplicacoes-${slugify(
+                              category,
+                            )}-${slugify(item)}-bullet`}
+                          />
+                          <span
+                            data-testid={`sistemas-aplicacoes-${slugify(
+                              category,
+                            )}-${slugify(item)}-text`}
+                          >
+                            {item}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -655,6 +702,15 @@ const Sistemas = () => {
                 ))}
               </div>
             </article>
+          </div>
+          <div className="flex justify-center" data-testid="sistemas-cta-wrapper">
+            <Link
+              to="/importancia-do-projeto"
+              className="text-xs font-semibold uppercase tracking-[0.3em] text-sky-500 transition-colors hover:text-sky-600"
+              data-testid="sistemas-cta-link"
+            >
+              Ver especificações
+            </Link>
           </div>
         </div>
       </section>
