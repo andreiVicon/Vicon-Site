@@ -839,7 +839,7 @@ const ObrasRealizadas = () => {
             className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
             data-testid="obras-hero-kicker"
           >
-            Nosso Portfólio
+            Obras Realizadas
           </p>
           <h1
             className="font-display text-5xl uppercase text-sky-950"
