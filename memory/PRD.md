@@ -45,6 +45,7 @@ Website: www.vicon.eng.br. Unidade Rio Grande do Sul: Rua Ernesto Alves, 137 - F
 - Rebranding aplicado com logo oficial e paleta azul corporativa (primária e secundária).
 - Seção Quem Confia com logotipos oficiais armazenados localmente e fallback em texto.
 - Imagem institucional de Quem Somos atualizada com foto oficial da empresa.
+- Seção Sistemas e Aplicações redesenhada com cards clean, ícones e micro-interações.
 - Atributos data-testid em todos os elementos críticos e interativos.
 
 ## Backlog Prioritário
