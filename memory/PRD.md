@@ -43,6 +43,8 @@ Website: www.vicon.eng.br. Unidade Rio Grande do Sul: Rua Ernesto Alves, 137 - F
 - Portfólio “Quem Confia” com grid de clientes.
 - Rodapé com diferenciais competitivos e contatos completos.
 - Rebranding aplicado com logo oficial e paleta azul corporativa (primária e secundária).
+- Seção Quem Confia com logotipos oficiais armazenados localmente e fallback em texto.
+- Imagem institucional de Quem Somos atualizada com foto oficial da empresa.
 - Atributos data-testid em todos os elementos críticos e interativos.
 
 ## Backlog Prioritário
