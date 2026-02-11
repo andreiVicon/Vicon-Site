@@ -2,14 +2,12 @@ import "@/App.css";
 import { BrowserRouter, Routes, Route, NavLink, Link, Outlet } from "react-router-dom";
 import { CheckCircle2, Layers, Shield, Building2 } from "lucide-react";
 
-const heroImage =
-  "https://images.unsplash.com/photo-1769284010649-125923d0f051?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
+const heroBackground =
+  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/h06wa3l9_Gemini_Generated_Image_b89jgxb89jgxb89j.png";
 const aboutImage =
   "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/wn29zows_Capa%20folder25.JPG";
 const technicalImage =
   "https://images.unsplash.com/photo-1769284023982-5dafd6c98026?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
-const textureOverlay =
-  "https://images.unsplash.com/photo-1768269378478-49d80e2320b7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwzfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
 const viconLogo =
   "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/qzqdcpae_Logo%20Vicon%20HD.png";
 
@@ -263,43 +261,37 @@ const Home = () => {
   return (
     <div data-testid="home-page">
       <section
-        className="relative overflow-hidden bg-[#F8FAFC]"
+        className="relative overflow-hidden bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroBackground})` }}
         data-testid="home-hero-section"
       >
-        <div className="absolute inset-0" data-testid="hero-texture-layer">
-          <img
-            src={textureOverlay}
-            alt="Textura de concreto"
-            className="h-full w-full object-cover opacity-10"
-            data-testid="hero-texture-image"
-          />
-        </div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:px-12 lg:grid-cols-2">
+        <div className="absolute inset-0 bg-sky-950/80" data-testid="hero-overlay" />
+        <div className="relative mx-auto flex max-w-5xl flex-col gap-12 px-6 py-24 md:px-12">
           <div
             className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700"
             data-testid="hero-content"
           >
             <p
-              className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
+              className="text-xs font-bold uppercase tracking-[0.3em] text-sky-200"
               data-testid="hero-kicker"
             >
               VICON Engenharia de Impermeabilização
             </p>
             <h1
-              className="font-display text-5xl font-bold uppercase leading-[0.95] text-slate-900 md:text-6xl"
+              className="font-display text-5xl font-bold uppercase leading-[0.95] text-white md:text-6xl"
               data-testid="hero-headline"
             >
               Soluções em Impermeabilização de Estruturas de Concreto Armado.
             </h1>
             <div className="flex flex-wrap gap-3" data-testid="hero-badges">
               <span
-                className="rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-600"
+                className="rounded-full border border-white/30 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white"
                 data-testid="hero-badge-ibi"
               >
                 Empresa Certificada pelo Instituto Brasileiro de Impermeabilização
               </span>
               <span
-                className="rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-600"
+                className="rounded-full border border-white/30 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white"
                 data-testid="hero-badge-crea"
               >
                 Registros no CREA-RS e CREA-SP
@@ -308,30 +300,19 @@ const Home = () => {
             <div className="flex flex-wrap gap-4" data-testid="hero-actions">
               <Link
                 to="/sistemas-aplicacoes"
-              className="rounded-sm bg-sky-950 px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-white transition-colors hover:bg-sky-900"
+                className="rounded-sm bg-white px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-sky-950 transition-colors hover:bg-slate-100"
                 data-testid="hero-action-sistemas"
               >
                 Sistemas e Aplicações
               </Link>
               <Link
                 to="/quem-somos"
-              className="rounded-sm border-2 border-sky-950 px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-sky-950 transition-colors hover:bg-slate-50"
+                className="rounded-sm border-2 border-white px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-white transition-colors hover:bg-white/10"
                 data-testid="hero-action-quem-somos"
               >
                 Quem Somos
               </Link>
             </div>
-          </div>
-          <div
-            className="relative animate-in fade-in zoom-in-95 duration-700 delay-150"
-            data-testid="hero-image-wrapper"
-          >
-            <img
-              src={heroImage}
-              alt="Estrutura de concreto armado em obra"
-              className="h-full w-full rounded-sm border border-slate-200 object-cover"
-              data-testid="hero-image"
-            />
           </div>
         </div>
       </section>
