@@ -86,43 +86,58 @@ const systemsApplications = {
 const clients = [
   {
     name: "Canopus",
-    logo: "https://logo.clearbit.com/canopus.com.br?size=256",
+    logo: "https://images.seeklogo.com/logo-png/48/1/construtora-canopus-logo-png_seeklogo-486427.png",
   },
   { name: "ABF Developments" },
   { name: "EMCCAMP Residencial" },
   { name: "Morana" },
   {
     name: "MRV Engenharia",
-    logo: "https://logo.clearbit.com/mrv.com.br?size=256",
+    logo: "https://images.seeklogo.com/logo-png/19/1/mrv-engenharia-logo-png_seeklogo-190953.png",
   },
-  { name: "Melnick", logo: "https://logo.clearbit.com/melnick.com.br?size=256" },
-  { name: "Cyrela", logo: "https://logo.clearbit.com/cyrela.com.br?size=256" },
+  {
+    name: "Melnick",
+    logo: "https://www.melnick.com.br/wp-content/uploads/2022/03/Logo-colorida.b388bf13.svg",
+  },
+  {
+    name: "Cyrela",
+    logo: "https://images.seeklogo.com/logo-png/3/1/cyrela-brazil-realty-logo-png_seeklogo-37784.png",
+  },
   { name: "Direcional" },
-  { name: "Gafisa", logo: "https://logo.clearbit.com/gafisa.com.br?size=256" },
+  {
+    name: "Gafisa",
+    logo: "https://seeklogo.com/images/G/gafisa-logo-02BFD370E4-seeklogo.com.png",
+  },
   { name: "Construtora Sousa Araujo" },
-  { name: "McDonald's", logo: "https://logo.clearbit.com/mcdonalds.com?size=256" },
+  {
+    name: "McDonald's",
+    logo: "https://www.logo.wine/a/logo/McDonald%27s/McDonald%27s-Logo.wine.svg",
+  },
   {
     name: "Multiplan",
-    logo: "https://logo.clearbit.com/multiplan.com.br?size=256",
+    logo: "https://images.seeklogo.com/logo-png/9/1/multiplan-logo-png_seeklogo-95991.png",
   },
   {
     name: "Colégio Farroupilha",
-    logo: "https://logo.clearbit.com/colegiofarroupilha.com.br?size=256",
+    logo: "https://colegiofarroupilha.poa.br/wp-content/uploads/2025/04/logo_horizontal.svg",
   },
   { name: "Encorp" },
   {
     name: "Weatherford",
-    logo: "https://logo.clearbit.com/weatherford.com?size=256",
+    logo: "https://images.seeklogo.com/logo-png/15/1/weatherford-logo-png_seeklogo-151848.png",
   },
-  { name: "Tenda", logo: "https://logo.clearbit.com/tenda.com?size=256" },
+  {
+    name: "Tenda",
+    logo: "https://images.seeklogo.com/logo-png/3/1/construtora-tenda-s-a-logo-png_seeklogo-34819.png",
+  },
   {
     name: "Auxiliadora Predial",
-    logo: "https://logo.clearbit.com/auxiliadorapredial.com.br?size=256",
+    logo: "https://images.seeklogo.com/logo-png/26/1/auxiliadora-predial-logo-png_seeklogo-268333.png",
   },
   { name: "Econ" },
   {
     name: "Lojas Renner",
-    logo: "https://logo.clearbit.com/lojasrenner.com.br?size=256",
+    logo: "https://images.seeklogo.com/logo-png/61/1/lojas-renner-logo-png_seeklogo-615987.png",
   },
   { name: "Multitek Engenharia" },
   { name: "Roque Chies Empreendimentos" },
