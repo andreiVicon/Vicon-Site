@@ -1,4 +1,5 @@
 import "@/App.css";
+import { useState } from "react";
 import { BrowserRouter, Routes, Route, NavLink, Link, Outlet } from "react-router-dom";
 import { CheckCircle2, Layers, Shield, Building2 } from "lucide-react";
 
@@ -177,6 +178,14 @@ const obrasRS = [
 ];
 
 const Layout = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    window.alert("Mensagem enviada com sucesso!");
+    setTimeout(() => setIsModalOpen(false), 2000);
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900" data-testid="app-layout">
       <header
@@ -215,6 +224,146 @@ const Layout = () => {
       <main className="flex-1" data-testid="site-main">
         <Outlet />
       </main>
+      <section className="bg-sky-950 py-16 text-white" data-testid="cta-section">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 text-center md:px-12">
+          <h2
+            className="font-display text-4xl font-bold uppercase"
+            data-testid="cta-title"
+          >
+            A segurança da sua obra começa no Projeto.
+          </h2>
+          <p
+            className="text-base leading-relaxed text-slate-100"
+            data-testid="cta-subtitle"
+          >
+            Além da execução, a VICON é especialista em engenharia de impermeabilização.
+            Realizamos o dimensionamento técnico, cálculo de áreas e detalhamento executivo de
+            plantas conforme a NBR 9575.
+          </p>
+          <button
+            type="button"
+            className="rounded-sm bg-white px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-sky-950 transition-transform duration-300 hover:scale-105"
+            onClick={() => setIsModalOpen(true)}
+            data-testid="cta-button"
+          >
+            Solicitar orçamento de projeto
+          </button>
+        </div>
+      </section>
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4"
+          data-testid="contact-modal-overlay"
+        >
+          <div
+            className="relative w-full max-w-2xl rounded-2xl bg-white p-8 shadow-2xl"
+            data-testid="contact-modal"
+          >
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(false)}
+              className="absolute right-4 top-4 text-slate-400 transition-colors hover:text-slate-600"
+              data-testid="contact-modal-close"
+              aria-label="Fechar modal"
+            >
+              ×
+            </button>
+            <h3
+              className="font-display text-3xl font-bold text-sky-950"
+              data-testid="contact-modal-title"
+            >
+              Fale com nosso Engenheiro
+            </h3>
+            <form
+              className="mt-6 space-y-4"
+              onSubmit={handleSubmit}
+              data-testid="contact-modal-form"
+            >
+              <div className="space-y-2">
+                <label
+                  className="text-sm font-semibold text-slate-600"
+                  data-testid="contact-modal-name-label"
+                >
+                  Nome Completo
+                </label>
+                <input
+                  type="text"
+                  className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm text-slate-700 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+                  placeholder="Digite seu nome completo"
+                  required
+                  data-testid="contact-modal-name-input"
+                />
+              </div>
+              <div className="space-y-2">
+                <label
+                  className="text-sm font-semibold text-slate-600"
+                  data-testid="contact-modal-email-label"
+                >
+                  Email Corporativo/Pessoal
+                </label>
+                <input
+                  type="email"
+                  className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm text-slate-700 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+                  placeholder="voce@empresa.com"
+                  required
+                  data-testid="contact-modal-email-input"
+                />
+              </div>
+              <div className="space-y-2">
+                <label
+                  className="text-sm font-semibold text-slate-600"
+                  data-testid="contact-modal-phone-label"
+                >
+                  Telefone / WhatsApp
+                </label>
+                <input
+                  type="tel"
+                  className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm text-slate-700 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+                  placeholder="(00) 00000-0000"
+                  required
+                  data-testid="contact-modal-phone-input"
+                />
+              </div>
+              <div className="space-y-2">
+                <label
+                  className="text-sm font-semibold text-slate-600"
+                  data-testid="contact-modal-company-label"
+                >
+                  Empresa ou Nome da Obra
+                </label>
+                <input
+                  type="text"
+                  className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm text-slate-700 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+                  placeholder="Informe a empresa ou obra"
+                  required
+                  data-testid="contact-modal-company-input"
+                />
+              </div>
+              <div className="space-y-2">
+                <label
+                  className="text-sm font-semibold text-slate-600"
+                  data-testid="contact-modal-message-label"
+                >
+                  Mensagem / Necessidade
+                </label>
+                <textarea
+                  className="min-h-[120px] w-full rounded-lg border border-slate-200 px-4 py-3 text-sm text-slate-700 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+                  placeholder="Descreva brevemente sua necessidade..."
+                  required
+                  data-testid="contact-modal-message-input"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full rounded-lg bg-sky-500 py-3 text-sm font-bold uppercase tracking-[0.3em] text-white transition-colors hover:bg-sky-600"
+                data-testid="contact-modal-submit"
+              >
+                Enviar solicitação
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
       <footer className="bg-sky-950 text-gray-100" data-testid="site-footer">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 md:px-12">
           <div className="space-y-6" data-testid="footer-differentials">
