@@ -49,6 +49,7 @@ Website: www.vicon.eng.br. Unidade Rio Grande do Sul: Rua Ernesto Alves, 137 - F
 - Hero atualizado com background institucional e overlay em azul marinho para contraste.
 - Nova página "Obras Realizadas" com portfólio por regiões (SP/RS) e cards com placeholders.
 - CTA de conversão para projetos com modal de contato e envio simulado.
+- Texto institucional de Quem Somos atualizado com histórico, localização e compliance.
 - Atributos data-testid em todos os elementos críticos e interativos.
 
 ## Backlog Prioritário
