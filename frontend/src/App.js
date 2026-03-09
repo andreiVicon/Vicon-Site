@@ -1,6 +1,14 @@
 import "@/App.css";
-import { useState } from "react";
-import { BrowserRouter, Routes, Route, NavLink, Link, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  NavLink,
+  Link,
+  Outlet,
+  useLocation,
+} from "react-router-dom";
 import { CheckCircle2, Layers, Shield, Building2 } from "lucide-react";
 
 const heroBackground =
@@ -433,6 +441,16 @@ const Layout = () => {
       </footer>
     </div>
   );
+};
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [pathname]);
+
+  return null;
 };
 
 const Home = () => {
@@ -1158,6 +1176,7 @@ const Contato = () => {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
