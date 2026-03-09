@@ -5,8 +5,6 @@ import { CheckCircle2, Layers, Shield, Building2 } from "lucide-react";
 
 const heroBackground =
   "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/wn29zows_Capa%20folder25.JPG";
-const obrasHeroTexture =
-  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/h06wa3l9_Gemini_Generated_Image_b89jgxb89jgxb89j.png";
 const obrasWaterTexture =
   "https://images.unsplash.com/photo-1772445693223-e37f27076b9b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxjYWxtJTIwd2F0ZXIlMjB0ZXh0dXJlJTIwc3VyZmFjZXxlbnwwfHx8fDE3NzMwOTIxNDd8MA&ixlib=rb-4.1.0&q=85";
 const aboutImage =
