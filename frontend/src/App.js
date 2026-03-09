@@ -559,7 +559,7 @@ const QuemSomos = () => {
     <div className="bg-white" data-testid="quem-somos-page">
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="space-y-8" data-testid="quem-somos-content">
+          <div className="flex flex-col justify-center gap-8" data-testid="quem-somos-content">
             <p
               className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
               data-testid="quem-somos-kicker"
@@ -573,11 +573,17 @@ const QuemSomos = () => {
               Quem Somos
             </h1>
             <p
-              className="text-base leading-relaxed text-slate-600"
+              className="mb-8 text-lg leading-relaxed text-slate-700"
               data-testid="quem-somos-definition"
             >
-              A VICON é uma empresa brasileira especializada no segmento de impermeabilização.
-              Não somos apenas uma prestadora de serviços, somos uma empresa de soluções.
+              Fundada em 2007 em Porto Alegre, Rio Grande do Sul, a VICON Engenharia consolidou-se
+              como referência técnica no segmento de impermeabilização de estruturas de concreto
+              armado. Com sede na capital gaúcha e operações ramificadas nacionalmente, nossa
+              engenharia atua no planejamento, cálculo e execução de projetos fundamentados
+              rigorosamente na norma ABNT NBR 9575/10. Posicionamo-nos além da prestação de
+              serviços: somos provedores de soluções estruturais definitivas, entregando segurança
+              e conformidade atestadas por nossas certificações no CREA-RS, CREA-SP e no Instituto
+              Brasileiro de Impermeabilização.
             </p>
             <div className="grid gap-6 md:grid-cols-2" data-testid="quem-somos-cards">
               <article
