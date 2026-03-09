@@ -7,6 +7,8 @@ const heroBackground =
   "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/wn29zows_Capa%20folder25.JPG";
 const obrasHeroTexture =
   "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/h06wa3l9_Gemini_Generated_Image_b89jgxb89jgxb89j.png";
+const obrasWaterTexture =
+  "https://images.unsplash.com/photo-1772445693223-e37f27076b9b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxjYWxtJTIwd2F0ZXIlMjB0ZXh0dXJlJTIwc3VyZmFjZXxlbnwwfHx8fDE3NzMwOTIxNDd8MA&ixlib=rb-4.1.0&q=85";
 const aboutImage =
   "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/wn29zows_Capa%20folder25.JPG";
 const technicalImage =
@@ -992,33 +994,37 @@ const ObrasRealizadas = () => {
     <div className="bg-white" data-testid="obras-realizadas-page">
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
         <div
-          className="relative overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat px-6 py-12 text-center"
-          style={{ backgroundImage: `url(${obrasHeroTexture})` }}
+          className="relative w-full overflow-hidden rounded-3xl bg-gradient-to-r from-sky-950 to-sky-900 px-6 py-16 text-center"
           data-testid="obras-hero"
         >
           <div
-            className="absolute inset-0 bg-slate-50/85 backdrop-blur-sm"
-            data-testid="obras-hero-overlay"
+            className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-overlay"
+            style={{ backgroundImage: `url(${obrasWaterTexture})` }}
+            data-testid="obras-hero-texture"
           />
           <div className="relative z-10 space-y-4">
             <p
-              className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
+              className="text-xs font-bold uppercase tracking-widest text-sky-400"
               data-testid="obras-hero-kicker"
             >
               Obras Realizadas
             </p>
             <h1
-              className="font-display text-5xl text-sky-950"
+              className="font-display text-5xl text-white"
               data-testid="obras-hero-title"
             >
               Nosso Portfólio
             </h1>
             <p
-              className="text-base leading-relaxed text-slate-600"
+              className="text-base leading-relaxed text-sky-100"
               data-testid="obras-hero-subtitle"
             >
               Excelência técnica em obras residenciais e corporativas em SP e RS.
             </p>
+            <div
+              className="mx-auto mt-6 h-1 w-24 rounded bg-sky-500"
+              data-testid="obras-hero-divider"
+            />
           </div>
         </div>
 
