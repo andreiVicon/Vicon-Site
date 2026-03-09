@@ -5,6 +5,8 @@ import { CheckCircle2, Layers, Shield, Building2 } from "lucide-react";
 
 const heroBackground =
   "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/wn29zows_Capa%20folder25.JPG";
+const obrasHeroTexture =
+  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/h06wa3l9_Gemini_Generated_Image_b89jgxb89jgxb89j.png";
 const aboutImage =
   "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/wn29zows_Capa%20folder25.JPG";
 const technicalImage =
@@ -989,25 +991,35 @@ const ObrasRealizadas = () => {
   return (
     <div className="bg-white" data-testid="obras-realizadas-page">
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-12">
-        <div className="space-y-4 text-center" data-testid="obras-hero">
-          <p
-            className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
-            data-testid="obras-hero-kicker"
-          >
-            Obras Realizadas
-          </p>
-          <h1
-            className="font-display text-5xl text-sky-950"
-            data-testid="obras-hero-title"
-          >
-            Nosso Portfólio
-          </h1>
-          <p
-            className="text-base leading-relaxed text-slate-600"
-            data-testid="obras-hero-subtitle"
-          >
-            Excelência técnica em obras residenciais e corporativas em SP e RS.
-          </p>
+        <div
+          className="relative overflow-hidden rounded-2xl bg-cover bg-center bg-no-repeat px-6 py-12 text-center"
+          style={{ backgroundImage: `url(${obrasHeroTexture})` }}
+          data-testid="obras-hero"
+        >
+          <div
+            className="absolute inset-0 bg-slate-50/85 backdrop-blur-sm"
+            data-testid="obras-hero-overlay"
+          />
+          <div className="relative z-10 space-y-4">
+            <p
+              className="text-xs font-bold uppercase tracking-[0.3em] text-sky-950"
+              data-testid="obras-hero-kicker"
+            >
+              Obras Realizadas
+            </p>
+            <h1
+              className="font-display text-5xl text-sky-950"
+              data-testid="obras-hero-title"
+            >
+              Nosso Portfólio
+            </h1>
+            <p
+              className="text-base leading-relaxed text-slate-600"
+              data-testid="obras-hero-subtitle"
+            >
+              Excelência técnica em obras residenciais e corporativas em SP e RS.
+            </p>
+          </div>
         </div>
 
         <div className="mt-16 space-y-16" data-testid="obras-sections">
