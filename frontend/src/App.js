@@ -20,7 +20,7 @@ const aboutImage =
 const technicalImage =
   "https://images.unsplash.com/photo-1769284023982-5dafd6c98026?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
 const viconLogo =
-  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/1y67ci2z_Logo%20Vicon%20SEM%20FUNDO.png";
+  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/vuvzjmsg_logo%20vicon%20sem%20fundo%20FINAL.png";
 
 const slugify = (value) =>
   value
