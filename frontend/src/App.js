@@ -199,28 +199,32 @@ const Layout = () => {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900" data-testid="app-layout">
       <header
-        className="sticky top-0 z-50 h-20 border-b border-slate-200 bg-white/95 backdrop-blur"
+        className="sticky top-0 z-50 flex h-24 w-full items-center justify-center bg-white shadow-sm"
         data-testid="site-header"
       >
-        <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <div className="flex h-full flex-row flex-wrap items-center justify-between gap-4">
-            <NavLink to="/" className="flex items-center" data-testid="nav-brand">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
+          <div className="flex items-center justify-between">
+            <NavLink
+              to="/"
+              className="flex h-full flex-shrink-0 items-center"
+              data-testid="nav-brand"
+            >
               <img
                 src={viconLogo}
                 alt="VICON Engenharia de Impermeabilização"
-                className="h-12 w-auto object-contain"
+                className="h-auto w-48 object-contain lg:w-56"
                 data-testid="nav-logo-image"
               />
             </NavLink>
-            <nav className="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-wider text-slate-600 md:gap-6">
+            <nav className="hidden items-center gap-8 md:flex" data-testid="nav-menu">
               {navItems.map((item) => (
                 <NavLink
                   key={item.path}
                   to={item.path}
                   data-testid={`nav-link-${slugify(item.label)}`}
                   className={({ isActive }) =>
-                    `transition-colors hover:text-slate-900 ${
-                      isActive ? "text-slate-900" : "text-slate-600"
+                    `text-sm font-semibold uppercase tracking-wide transition-colors ${
+                      isActive ? "text-sky-500" : "text-slate-700 hover:text-sky-500"
                     }`
                   }
                 >
