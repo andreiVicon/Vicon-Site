@@ -214,14 +214,14 @@ const Layout = () => {
             data-testid="nav-logo-image"
           />
         </NavLink>
-        <nav className="hidden lg:flex items-center space-x-8" data-testid="nav-menu">
+        <nav className="hidden lg:flex items-center gap-8" data-testid="nav-menu">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
               data-testid={`nav-link-${slugify(item.label)}`}
               className={({ isActive }) =>
-                `text-sm font-semibold uppercase tracking-wide transition-colors ${
+                `text-sm font-semibold uppercase tracking-wide whitespace-nowrap transition-colors ${
                   isActive ? "text-sky-500" : "text-slate-700 hover:text-sky-500"
                 }`
               }
