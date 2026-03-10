@@ -203,12 +203,12 @@ const Layout = () => {
         data-testid="site-header"
       >
         <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <div className="flex flex-row flex-wrap items-center justify-between gap-4 py-2">
+          <div className="flex flex-row flex-wrap items-center justify-between gap-4 py-4">
             <NavLink to="/" className="flex items-center" data-testid="nav-brand">
               <img
                 src={viconLogo}
                 alt="VICON Engenharia de Impermeabilização"
-                className="h-20 w-auto object-contain"
+                className="h-auto w-[240px] object-contain"
                 data-testid="nav-logo-image"
               />
             </NavLink>
