@@ -55,6 +55,7 @@ Website: www.vicon.eng.br. Unidade Rio Grande do Sul: Rua Ernesto Alves, 137 - F
 - Logotipo atualizado e alinhado no header com novo asset.
 - Header refatorado com estrutura flex e tipografia padronizada nos links.
 - Header reconfigurado com gaiola fixa para logo e menu com space-x-8.
+- Menu do header com gap-8 e links sem quebra (whitespace-nowrap).
 - Atributos data-testid em todos os elementos críticos e interativos.
 
 ## Backlog Prioritário
