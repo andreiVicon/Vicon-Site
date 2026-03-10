@@ -20,7 +20,7 @@ const aboutImage =
 const technicalImage =
   "https://images.unsplash.com/photo-1769284023982-5dafd6c98026?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxjb25jcmV0ZSUyMGFyY2hpdGVjdHVyZSUyMGJydXRhbGlzdCUyMGNvbnN0cnVjdGlvbiUyMHNpdGV8ZW58MHx8fHwxNzcwNzQ5OTc3fDA&ixlib=rb-4.1.0&q=85";
 const viconLogo =
-  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/jh14i543_Logo%20Vicon%20PNG.png";
+  "https://customer-assets.emergentagent.com/job_impermeabilizacao/artifacts/1y67ci2z_Logo%20Vicon%20SEM%20FUNDO.png";
 
 const slugify = (value) =>
   value
@@ -199,16 +199,16 @@ const Layout = () => {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900" data-testid="app-layout">
       <header
-        className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur"
+        className="sticky top-0 z-50 h-20 border-b border-slate-200 bg-white/95 backdrop-blur"
         data-testid="site-header"
       >
         <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <div className="flex flex-row flex-wrap items-center justify-between gap-4 py-4">
+          <div className="flex h-full flex-row flex-wrap items-center justify-between gap-4">
             <NavLink to="/" className="flex items-center" data-testid="nav-brand">
               <img
                 src={viconLogo}
                 alt="VICON Engenharia de Impermeabilização"
-                className="h-auto w-[240px] object-contain"
+                className="h-12 w-auto object-contain"
                 data-testid="nav-logo-image"
               />
             </NavLink>
