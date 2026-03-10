@@ -199,41 +199,37 @@ const Layout = () => {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900" data-testid="app-layout">
       <header
-        className="sticky top-0 z-50 flex h-24 w-full items-center justify-center bg-white shadow-sm"
+        className="w-full h-24 bg-white shadow-sm flex items-center justify-between px-6 lg:px-12"
         data-testid="site-header"
       >
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+        <NavLink
+          to="/"
+          className="relative h-14 w-60 flex-shrink-0"
+          data-testid="nav-brand"
+        >
+          <img
+            src={viconLogo}
+            alt="VICON Engenharia de Impermeabilização"
+            className="w-full h-full object-contain object-left"
+            data-testid="nav-logo-image"
+          />
+        </NavLink>
+        <nav className="hidden lg:flex items-center space-x-8" data-testid="nav-menu">
+          {navItems.map((item) => (
             <NavLink
-              to="/"
-              className="flex h-full flex-shrink-0 items-center"
-              data-testid="nav-brand"
+              key={item.path}
+              to={item.path}
+              data-testid={`nav-link-${slugify(item.label)}`}
+              className={({ isActive }) =>
+                `text-sm font-semibold uppercase tracking-wide transition-colors ${
+                  isActive ? "text-sky-500" : "text-slate-700 hover:text-sky-500"
+                }`
+              }
             >
-              <img
-                src={viconLogo}
-                alt="VICON Engenharia de Impermeabilização"
-                className="h-auto w-48 object-contain lg:w-56"
-                data-testid="nav-logo-image"
-              />
+              {item.label}
             </NavLink>
-            <nav className="hidden items-center gap-8 md:flex" data-testid="nav-menu">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  data-testid={`nav-link-${slugify(item.label)}`}
-                  className={({ isActive }) =>
-                    `text-sm font-semibold uppercase tracking-wide transition-colors ${
-                      isActive ? "text-sky-500" : "text-slate-700 hover:text-sky-500"
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
-          </div>
-        </div>
+          ))}
+        </nav>
       </header>
       <main className="flex-1" data-testid="site-main">
         <Outlet />
